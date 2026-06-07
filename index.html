@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luciano Peixoto | Artigos para Festas - São Paulo SP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700;800;900&family=Dancing+Script:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa: #FF4081;
+            --rosa-claro: #FF80AB;
+            --roxo: #7C3AED;
+            --roxo-claro: #A78BFA;
+            --lilas: #C4B5FD;
+            --azul: #2196F3;
+            --azul-claro: #64B5F6;
+            --verde: #4CAF50;
+            --verde-claro: #81C784;
+            --laranja: #FF9800;
+            --laranja-claro: #FFB74D;
+            --amarelo: #FFEB3B;
+            --dourado: #FFD700;
+            --branco: #FFFFFF;
+            --creme: #FFF9E6;
+            --cinza-claro: #F5F0F5;
+            --texto: #4A2C3D;
+            --preto-suave: #2D1F26;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--branco);
+            color: var(--texto);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+        }
+
+        .fonte-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .fonte-pacifico {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Confetes animados no fundo */
+        .confetes-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .confete {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: cair linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes cair {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .confete:nth-child(1) { left: 5%; animation-duration: 12s; animation-delay: 0s; background: var(--rosa); }
+        .confete:nth-child(2) { left: 15%; animation-duration: 10s; animation-delay: 2s; background: var(--azul); }
+        .confete:nth-child(3) { left: 25%; animation-duration: 14s; animation-delay: 4s; background: var(--verde); }
+        .confete:nth-child(4) { left: 35%; animation-duration: 11s; animation-delay: 1s; background: var(--laranja); }
+        .confete:nth-child(5) { left: 45%; animation-duration: 13s; animation-delay: 3s; background: var(--roxo); }
+        .confete:nth-child(6) { left: 55%; animation-duration: 9s; animation-delay: 5s; background: var(--amarelo); }
+        .confete:nth-child(7) { left: 65%; animation-duration: 15s; animation-delay: 2s; background: var(--rosa-claro); }
+        .confete:nth-child(8) { left: 75%; animation-duration: 10s; animation-delay: 6s; background: var(--azul-claro); }
+        .confete:nth-child(9) { left: 85%; animation-duration: 12s; animation-delay: 3s; background: var(--verde-claro); }
+        .confete:nth-child(10) { left: 95%; animation-duration: 11s; animation-delay: 4s; background: var(--laranja-claro); }
+
+        /* Navbar Festiva */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 5px 30px rgba(255, 64, 129, 0.15);
+            padding: 10px 0;
+            border-bottom: 4px solid transparent;
+            border-image: linear-gradient(to right, var(--rosa), var(--roxo), var(--azul), var(--verde), var(--laranja));
+            border-image-slice: 1;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--rosa), var(--roxo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--laranja), var(--rosa));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            color: var(--roxo) !important;
+            font-weight: 700;
+            margin: 0 6px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            padding: 8px 16px !important;
+            border-radius: 25px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 64, 129, 0.1);
+            color: var(--rosa) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.destaque-festa {
+            background: linear-gradient(135deg, var(--rosa), var(--laranja));
+            color: white !important;
+            border-radius: 25px;
+            padding: 10px 22px !important;
+            box-shadow: 0 5px 20px rgba(255, 64, 129, 0.3);
+        }
+
+        .nav-link.destaque-festa:hover {
+            box-shadow: 0 8px 25px rgba(255, 64, 129, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.85) 0%, rgba(255, 64, 129, 0.8) 50%, rgba(255, 152, 0, 0.75) 100%),
+                        url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            min-height: 95vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            margin-top: 76px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero-brilhos {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(255,215,0,0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(255,64,129,0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero-badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.5);
+            display: inline-block;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            color: var(--amarelo);
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            text-shadow: 4px 4px 0px rgba(124, 58, 237, 0.5);
+            color: white;
+            line-height: 1.1;
+            letter-spacing: 2px;
+        }
+
+        .hero-content .subtitulo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #fff3e0;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .hero-divider-festa {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 25px auto;
+        }
+
+        .hero-divider-festa .bolinha {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .hero-divider-festa .bolinha:nth-child(1) { background: var(--rosa); }
+        .hero-divider-festa .bolinha:nth-child(2) { background: var(--laranja); }
+        .hero-divider-festa .bolinha:nth-child(3) { background: var(--amarelo); }
+        .hero-divider-festa .bolinha:nth-child(4) { background: var(--verde); }
+        .hero-divider-festa .bolinha:nth-child(5) { background: var(--azul); }
+
+        .btn-festa {
+            background: linear-gradient(135deg, var(--laranja), var(--rosa));
+            border: none;
+            color: white;
+            padding: 16px 50px;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 800;
+            transition: all 0.4s ease;
+            border-radius: 50px;
+            box-shadow: 0 12px 35px rgba(255, 64, 129, 0.45);
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .btn-festa:hover {
+            background: linear-gradient(135deg, var(--rosa), var(--roxo));
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(124, 58, 237, 0.5);
+            color: white;
+        }
+
+        .btn-outline-festa {
+            background: transparent;
+            border: 3px solid white;
+            color: white;
+            padding: 14px 45px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.4s;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .btn-outline-festa:hover {
+            background: white;
+            color: var(--rosa);
+            border-color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Seções */
+        .section-festa {
+            position: relative;
+            z-index: 1;
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 65px;
+        }
+
+        .section-title .tag-festa {
+            display: inline-block;
+            font-family: 'Fredoka', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.78rem;
+            background: linear-gradient(135deg, var(--rosa), var(--roxo));
+            color: white;
+            padding: 8px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--roxo);
+            font-weight: 800;
+        }
+
+        .section-title .divider-festa {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 18px auto;
+        }
+
+        .section-title .divider-festa span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .section-title .divider-festa span:nth-child(1) { background: var(--rosa); }
+        .section-title .divider-festa span:nth-child(2) { background: var(--laranja); }
+        .section-title .divider-festa span:nth-child(3) { background: var(--amarelo); }
+        .section-title .divider-festa span:nth-child(4) { background: var(--verde); }
+        .section-title .divider-festa span:nth-child(5) { background: var(--azul); }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.15rem;
+            font-weight: 500;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards de Produtos */
+        .card-produto-festa {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 12px 35px rgba(124, 58, 237, 0.1);
+            transition: all 0.4s ease;
+            height: 100%;
+            position: relative;
+        }
+
+        .card-produto-festa:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 55px rgba(255, 64, 129, 0.2);
+        }
+
+        .card-produto-festa .img-festa-wrapper {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-produto-festa .card-img-top {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .card-produto-festa:hover .card-img-top {
+            transform: scale(1.1);
+        }
+
+        .card-produto-festa .icone-festa {
+            position: absolute;
+            bottom: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--rosa);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            z-index: 2;
+            border: 3px solid white;
+            transition: 0.3s;
+        }
+
+        .card-produto-festa:hover .icone-festa {
+            background: linear-gradient(135deg, var(--rosa), var(--laranja));
+            color: white;
+            box-shadow: 0 12px 30px rgba(255, 64, 129, 0.4);
+        }
+
+        .card-produto-festa .card-body {
+            padding: 40px 25px 25px;
+            text-align: center;
+        }
+
+        .card-produto-festa h5 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: var(--roxo);
+            font-size: 1.2rem;
+        }
+
+        .card-produto-festa .badge-preco {
+            background: linear-gradient(135deg, var(--rosa), var(--laranja));
+            color: white;
+            font-weight: 700;
+            padding: 5px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        /* Frase Festiva */
+        .frase-festa {
+            background: linear-gradient(135deg, var(--roxo) 0%, var(--rosa) 100%);
+            color: white;
+            padding: 90px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .frase-festa::before {
+            content: '🎉';
+            font-size: 12rem;
+            position: absolute;
+            top: -30px;
+            left: -20px;
+            opacity: 0.12;
+            line-height: 1;
+        }
+
+        .frase-festa::after {
+            content: '🎊';
+            font-size: 10rem;
+            position: absolute;
+            bottom: -30px;
+            right: -20px;
+            opacity: 0.12;
+            line-height: 1;
+        }
+
+        .frase-texto {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: var(--amarelo);
+            position: relative;
+            z-index: 1;
+            line-height: 1.4;
+        }
+
+        .frase-autor {
+            font-family: 'Nunito', sans-serif;
+            color: #f0e6ff;
+            letter-spacing: 2px;
+            margin-top: 25px;
+            font-weight: 700;
+        }
+
+        /* Cards de Informação */
+        .info-card-festa {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .info-card-festa:hover {
+            border-color: var(--rosa);
+            box-shadow: 0 18px 45px rgba(255, 64, 129, 0.12);
+            transform: translateY(-6px);
+        }
+
+        .info-card-festa .icone-info-festa {
+            font-size: 2.5rem;
+            color: var(--rosa);
+            margin-bottom: 18px;
+        }
+
+        .info-card-festa h5 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: var(--roxo);
+            margin-bottom: 10px;
+        }
+
+        .info-card-festa p {
+            color: #666;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .badge-mei-festa {
+            background: linear-gradient(135deg, var(--verde), var(--azul));
+            color: white;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        /* Contato */
+        .contato-section {
+            background: linear-gradient(180deg, #f5f0f5 0%, #fff9e6 100%);
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contato-card-festa {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            transition: 0.3s;
+            height: 100%;
+            border-bottom: 4px solid transparent;
+        }
+
+        .contato-card-festa:hover {
+            border-bottom: 4px solid var(--rosa);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.1);
+            transform: translateY(-8px);
+        }
+
+        .contato-card-festa i {
+            font-size: 2.8rem;
+            color: var(--rosa);
+            margin-bottom: 15px;
+        }
+
+        .contato-card-festa h5 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: var(--roxo);
+        }
+
+        .contato-card-festa p {
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--roxo);
+            color: #e0d4f0;
+            padding: 50px 0 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer h4 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--amarelo);
+            font-size: 2rem;
+        }
+
+        .footer-border-festa {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 22px;
+            margin-top: 30px;
+            font-size: 0.85rem;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .hero-content .subtitulo {
+                font-size: 1.5rem;
+            }
+            .frase-texto {
+                font-size: 2rem;
+            }
+            .section-title h2 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Confetes animados -->
+    <div class="confetes-bg">
+        <div class="confete"></div>
+        <div class="confete"></div>
+        <div class="confete"></div>
+        <div class="confete"></div>
+        <div class="confete"></div>
+        <div class="confete"></div>
+        <div class="confete"></div>
+        <div class="confete"></div>
+        <div class="confete"></div>
+        <div class="confete"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-balloon-heart"></i> Luciano Peixoto
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home"><i class="bi bi-house-heart me-1"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#produtos"><i class="bi bi-gift me-1"></i> Produtos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#empresa"><i class="bi bi-buildings me-1"></i> Empresa</a></li>
+                    <li class="nav-item"><a class="nav-link destaque-festa" href="#contato"><i class="bi bi-whatsapp me-1"></i> Contato</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-brilhos"></div>
+        <div class="hero-content container">
+            <span class="hero-badge">
+                <i class="bi bi-star-fill me-2"></i> Desde 2017
+            </span>
+            <h1 class="mb-3">Luciano Peixoto</h1>
+            <p class="subtitulo mb-3">Artigos para Festas</p>
+            <div class="hero-divider-festa">
+                <span class="bolinha"></span>
+                <span class="bolinha"></span>
+                <span class="bolinha"></span>
+                <span class="bolinha"></span>
+                <span class="bolinha"></span>
+            </div>
+            <p class="fs-5 mb-5 mx-auto fw-bold" style="max-width: 650px; color: #fff3e0;">
+                <i class="bi bi-emoji-laughing me-2"></i> Tudo para sua festa em um só lugar! Decoração, lembrancinhas e muito mais!
+            </p>
+            <a href="#produtos" class="btn btn-festa btn-lg me-3 mb-2"><i class="bi bi-box-seam me-2"></i>Ver Produtos</a>
+            <a href="#contato" class="btn btn-outline-festa btn-lg mb-2"><i class="bi bi-whatsapp me-2"></i>Fale Conosco</a>
+        </div>
+    </section>
+
+    <!-- Frase Festiva -->
+    <section class="frase-festa">
+        <div class="container position-relative">
+            <p class="frase-texto">"Cada festa é uma história de alegria que ajudamos a contar com muito carinho!"</p>
+            <p class="frase-autor"><i class="bi bi-sparkle me-2"></i> Luciano Peixoto — Fazendo sua festa brilhar desde 2017 <i class="bi bi-sparkle ms-2"></i></p>
+        </div>
+    </section>
+
+    <!-- Produtos -->
+    <section id="produtos" class="section-festa" style="background: #fdfaf7;">
+        <div class="container">
+            <div class="section-title">
+                <span class="tag-festa"><i class="bi bi-stars me-2"></i>Nossos Produtos</span>
+                <h2>Artigos para Festas</h2>
+                <div class="divider-festa">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p>Confira nossa linha completa de produtos para tornar sua festa inesquecível!</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-produto-festa reveal">
+                        <div class="img-festa-wrapper">
+                            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=2070&auto=format&fit=crop" class="card-img-top" alt="Decoração com Balões">
+                            <div class="icone-festa"><i class="bi bi-balloon"></i></div>
+                        </div>
+                        <div class="card-body">
+                            <h5>Decoração com Balões</h5>
+                            <p class="text-muted small">Arcos, painéis e colunas de balões para todos os temas e estilos.</p>
+                            <span class="badge-preco">A partir de R$ 49,90</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-produto-festa reveal">
+                        <div class="img-festa-wrapper">
+                            <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=1936&auto=format&fit=crop" class="card-img-top" alt="Velas de Aniversário">
+                            <div class="icone-festa"><i class="bi bi-cake2"></i></div>
+                        </div>
+                        <div class="card-body">
+                            <h5>Velas e Parabéns</h5>
+                            <p class="text-muted small">Velas decorativas, números e kits completos para o bolo de aniversário.</p>
+                            <span class="badge-preco">A partir de R$ 9,90</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-produto-festa reveal">
+                        <div class="img-festa-wrapper">
+                            <img src="https://images.unsplash.com/photo-1510076857177-7470076d4098?q=80&w=2072&auto=format&fit=crop" class="card-img-top" alt="Lembrancinhas">
+                            <div class="icone-festa"><i class="bi bi-gift"></i></div>
+                        </div>
+                        <div class="card-body">
+                            <h5>Lembrancinhas</h5>
+                            <p class="text-muted small">Kits personalizados, saquinhos surpresa e brindes para convidados.</p>
+                            <span class="badge-preco">A partir de R$ 2,50</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-produto-festa reveal">
+                        <div class="img-festa-wrapper">
+                            <img src="https://images.unsplash.com/photo-1599623560574-39d485900c95?q=80&w=2070&auto=format&fit=crop" class="card-img-top" alt="Descartáveis">
+                            <div class="icone-festa"><i class="bi bi-cup-straw"></i></div>
+                        </div>
+                        <div class="card-body">
+                            <h5>Descartáveis Temáticos</h5>
+                            <p class="text-muted small">Pratos, copos, guardanapos e toalhas com os personagens favoritos.</p>
+                            <span class="badge-preco">A partir de R$ 15,90</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-produto-festa reveal">
+                        <div class="img-festa-wrapper">
+                            <img src="https://images.unsplash.com/photo-1558304970-abd589baebe5?q=80&w=1974&auto=format&fit=crop" class="card-img-top" alt="Fantasias">
+                            <div class="icone-festa"><i class="bi bi-mask"></i></div>
+                        </div>
+                        <div class="card-body">
+                            <h5>Fantasias e Acessórios</h5>
+                            <p class="text-muted small">Máscaras, chapéus e acessórios para festas temáticas e carnaval.</p>
+                            <span class="badge-preco">A partir de R$ 19,90</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-produto-festa reveal">
+                        <div class="img-festa-wrapper">
+                            <img src="https://images.unsplash.com/photo-1470173294383-9b7a7b0f6f1e?q=80&w=2070&auto=format&fit=crop" class="card-img-top" alt="Decoração Completa">
+                            <div class="icone-festa"><i class="bi bi-stars"></i></div>
+                        </div>
+                        <div class="card-body">
+                            <h5>Kits de Decoração</h5>
+                            <p class="text-muted small">Kits completos por tema: infantil, casamento, 15 anos e muito mais.</p>
+                            <span class="badge-preco">A partir de R$ 89,90</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dados da Empresa -->
+    <section id="empresa" class="section-festa" style="background: white;">
+        <div class="container">
+            <div class="section-title">
+                <span class="tag-festa"><i class="bi bi-building me-2"></i>Informações</span>
+                <h2>Dados da Empresa</h2>
+                <div class="divider-festa">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p>Conheça a história e a estrutura da nossa loja.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="info-card-festa reveal">
+                        <div class="icone-info-festa"><i class="bi bi-person-badge"></i></div>
+                        <h5>Razão Social</h5>
+                        <p class="fw-bold">28.602.387 Luciano Pereira Peixoto</p>
+                        <small class="text-muted">Natureza Jurídica: Empresário (Individual)</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card-festa reveal">
+                        <div class="icone-info-festa"><i class="bi bi-upc-scan"></i></div>
+                        <h5>CNPJ</h5>
+                        <p class="fw-bold fs-5">28.602.387/0001-75</p>
+                        <span class="badge-mei-festa"><i class="bi bi-check-circle me-1"></i>28602387000175</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card-festa reveal">
+                        <div class="icone-info-festa"><i class="bi bi-calendar2-heart"></i></div>
+                        <h5>Dados da Abertura</h5>
+                        <p class="fw-bold">08/09/2017</p>
+                        <p class="small text-muted">8 anos, 8 meses e 29 dias de história</p>
+                        <span class="badge bg-success px-3 py-2"><i class="bi bi-shield-fill-check me-1"></i> Ativa</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card-festa reveal">
+                        <div class="icone-info-festa"><i class="bi bi-briefcase"></i></div>
+                        <h5>Porte e Regime</h5>
+                        <p class="fw-bold">MEI - Microempreendedor Individual</p>
+                        <p class="small text-muted">Opção pelo Simples: Sim | Capital Social: R$ 1.000,00</p>
+                        <span class="badge-mei-festa"><i class="bi bi-check-circle me-1"></i>Tipo: Matriz</span>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="info-card-festa reveal">
+                        <div class="icone-info-festa"><i class="bi bi-geo-alt-fill"></i></div>
+                        <h5>Endereço Completo</h5>
+                        <p class="fw-bold fs-5">Rua Icanhema, 347</p>
+                        <p>Bairro: Cidade Dutra</p>
+                        <p>São Paulo - SP</p>
+                        <p><strong>CEP: 04810-120</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5 reveal">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="p-4 rounded-4" style="background: #f5f0f5; border-left: 5px solid var(--rosa);">
+                            <i class="bi bi-heart-fill fs-1" style="color: var(--rosa);"></i>
+                            <p class="mt-2 mb-0 fs-5 fw-medium" style="color: var(--roxo);">
+                                "Desde 08 de setembro de 2017, levamos alegria e cor para as festas de São Paulo. 
+                                Cada cliente é uma nova história de felicidade que ajudamos a criar!"
+                            </p>
+                            <p class="mt-3 mb-0 fw-bold" style="color: var(--rosa);">— Luciano Pereira Peixoto</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contato-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="tag-festa"><i class="bi bi-chat-heart me-2"></i>Fale Conosco</span>
+                <h2>Entre em Contato</h2>
+                <div class="divider-festa">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p>Estamos prontos para ajudar a preparar sua festa dos sonhos!</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="contato-card-festa reveal">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <h5>Nossa Loja</h5>
+                        <p class="mb-1">Rua Icanhema, 347</p>
+                        <p class="mb-1">Cidade Dutra</p>
+                        <p class="mb-0">São Paulo - SP | 04810-120</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contato-card-festa reveal">
+                        <i class="bi bi-telephone-fill"></i>
+                        <h5>Telefone</h5>
+                        <p class="mb-1 fs-5 fw-bold">(11) 5666-4752</p>
+                        <a href="tel:+551156664752" class="btn btn-festa btn-sm mt-2"><i class="bi bi-telephone me-1"></i> Ligar Agora</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contato-card-festa reveal">
+                        <i class="bi bi-envelope-heart"></i>
+                        <h5>E-mail</h5>
+                        <p class="mb-1">lucianopxt@gmail.com</p>
+                        <a href="mailto:lucianopxt@gmail.com" class="btn btn-outline-festa btn-sm mt-2" style="border-color: var(--rosa); color: var(--rosa);"><i class="bi bi-envelope me-1"></i> Enviar E-mail</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5 reveal">
+                <a href="https://wa.me/551156664752" target="_blank" class="btn btn-festa btn-lg px-5"><i class="bi bi-whatsapp me-2"></i>Chamar no WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <h4><i class="bi bi-balloon-heart me-2"></i>Luciano Peixoto</h4>
+            <p class="mb-1" style="color: var(--amarelo);">Artigos para Festas</p>
+            <p class="mb-0 small">CNPJ: 28.602.387/0001-75 | MEI</p>
+            <p class="small">Rua Icanhema, 347 - Cidade Dutra - São Paulo/SP - 04810-120</p>
+            <div class="footer-border-festa">
+                <p class="mb-0">&copy; 2017 - 2026 Luciano Pereira Peixoto. Todos os direitos reservados.</p>
+                <p class="small mt-2" style="color: var(--amarelo);">
+                    <i class="bi bi-emoji-laughing me-1"></i> Fazendo festas mais felizes desde 08/09/2017 <i class="bi bi-emoji-laughing ms-1"></i>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animação de revelação
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Navbar shrink
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '6px 0';
+            } else {
+                navbar.style.padding = '10px 0';
+            }
+        });
+    </script>
+</body>
+</html>
